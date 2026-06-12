@@ -56,7 +56,7 @@ const Navbar = () => {
           target="_blank"
           rel="noreferrer"
         >
-          linkedin.com/in/swapnil2233
+          Let's connect ↗
         </a>
         <ul>
           <li>

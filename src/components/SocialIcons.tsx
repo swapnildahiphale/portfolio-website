@@ -101,7 +101,7 @@ const SocialIcons = () => {
       </div>
       <a
         className="resume-button"
-        href="/Swapnil-Dahiphale-Resume-April-2025.pdf"
+        href="/resume.pdf"
         target="_blank"
         rel="noreferrer"
         aria-label="Download resume"
