@@ -51,7 +51,9 @@ const Scene = () => {
 
       const light = setLighting(scene);
       let progress = setProgress((value) => setLoading(value));
-      const { loadCharacter } = setCharacter(renderer, scene, camera);
+      const { loadCharacter } = setCharacter(renderer, scene, camera, (p) =>
+        setLoading(p)
+      );
 
       loadCharacter().then((gltf) => {
         if (gltf) {
@@ -67,7 +69,7 @@ const Scene = () => {
             setTimeout(() => {
               light.turnOnLights();
               animations.startIntro();
-            }, 2500);
+            }, 600);
           });
           window.addEventListener("resize", () =>
             handleResize(renderer, camera, canvasDiv, character)

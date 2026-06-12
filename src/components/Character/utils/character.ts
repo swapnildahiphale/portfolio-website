@@ -5,7 +5,8 @@ import { setCharTimeline, setAllTimeline } from "../../utils/GsapScroll";
 const setCharacter = (
   renderer: THREE.WebGLRenderer,
   scene: THREE.Scene,
-  camera: THREE.PerspectiveCamera
+  camera: THREE.PerspectiveCamera,
+  onProgress?: (percent: number) => void
 ) => {
   const loader = new GLTFLoader();
   const dracoLoader = new DRACOLoader();
@@ -53,7 +54,11 @@ const setCharacter = (
 
             dracoLoader.dispose();
           },
-          undefined,
+          (event) => {
+            if (event.total > 0 && onProgress) {
+              onProgress(Math.min(95, Math.round((event.loaded / event.total) * 95)));
+            }
+          },
           (error) => {
             console.error("Error loading GLTF model:", error);
             reject(error);
