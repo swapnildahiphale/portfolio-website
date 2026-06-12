@@ -400,3 +400,20 @@ h2.landing-info-h2 {
     font-size: 75px;
   }
 }
+
+.landing-poster {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 80vh;
+  max-height: 1080px;
+  object-fit: contain;
+  z-index: 0;
+  pointer-events: none;
+}
+@media screen and (min-width: 1025px) {
+  .landing-poster {
+    display: none;
+  }
+}
