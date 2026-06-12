@@ -21,6 +21,7 @@ const Landing = ({ showPoster = false }: { showPoster?: boolean }) => {
             <h2>
               <div className="landing-h2-info">Agentic AI</div>
               <div className="landing-h2-info-1">Infrastructure</div>
+              <div className="landing-h2-info-2">Reliability</div>
             </h2>
           </div>
         </div>
