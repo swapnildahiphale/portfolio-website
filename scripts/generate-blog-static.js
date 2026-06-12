@@ -117,6 +117,7 @@ function buildIndexHtml(posts) {
 <meta name="twitter:description" content="Thoughts on SRE, AI engineering, and building OpenSRE." />
 <meta name="twitter:image" content="${SITE_URL}/og-image.png" />
 <link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="alternate" type="application/rss+xml" title="Swapnil Dahiphale — Blog" href="https://swapnil.one/rss.xml" />
 <style>${sharedStyles}</style>
 </head>
 <body>
@@ -178,6 +179,7 @@ function buildPostHtml(post) {
 <meta name="twitter:description" content="${escapeHtml(post.description)}" />
 <meta name="twitter:image" content="${SITE_URL}/og-image.png" />
 <link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="alternate" type="application/rss+xml" title="Swapnil Dahiphale — Blog" href="https://swapnil.one/rss.xml" />
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 <style>${sharedStyles}</style>
 </head>
