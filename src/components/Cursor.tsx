@@ -9,11 +9,16 @@ const Cursor = () => {
     const cursor = cursorRef.current!;
     const mousePos = { x: 0, y: 0 };
     const cursorPos = { x: 0, y: 0 };
-    document.addEventListener("mousemove", (e) => {
+    let rafId = 0;
+    const cleanups: Array<() => void> = [];
+
+    const onMouseMove = (e: MouseEvent) => {
       mousePos.x = e.clientX;
       mousePos.y = e.clientY;
-    });
-    requestAnimationFrame(function loop() {
+    };
+    document.addEventListener("mousemove", onMouseMove);
+
+    const loop = () => {
       if (!hover) {
         const delay = 6;
         cursorPos.x += (mousePos.x - cursorPos.x) / delay;
@@ -21,11 +26,14 @@ const Cursor = () => {
         gsap.to(cursor, { x: cursorPos.x, y: cursorPos.y, duration: 0.1 });
         // cursor.style.transform = `translate(${cursorPos.x}px, ${cursorPos.y}px)`;
       }
-      requestAnimationFrame(loop);
-    });
+      rafId = requestAnimationFrame(loop);
+    };
+    rafId = requestAnimationFrame(loop);
+
     document.querySelectorAll("[data-cursor]").forEach((item) => {
       const element = item as HTMLElement;
-      element.addEventListener("mouseover", (e: MouseEvent) => {
+
+      const onOver = (e: MouseEvent) => {
         const target = e.currentTarget as HTMLElement;
         const rect = target.getBoundingClientRect();
 
@@ -40,12 +48,25 @@ const Cursor = () => {
         if (element.dataset.cursor === "disable") {
           cursor.classList.add("cursor-disable");
         }
-      });
-      element.addEventListener("mouseout", () => {
+      };
+      const onOut = () => {
         cursor.classList.remove("cursor-disable", "cursor-icons");
         hover = false;
+      };
+
+      element.addEventListener("mouseover", onOver);
+      element.addEventListener("mouseout", onOut);
+      cleanups.push(() => {
+        element.removeEventListener("mouseover", onOver);
+        element.removeEventListener("mouseout", onOut);
       });
     });
+
+    return () => {
+      document.removeEventListener("mousemove", onMouseMove);
+      cancelAnimationFrame(rafId);
+      cleanups.forEach((fn) => fn());
+    };
   }, []);
 
   return <div className="cursor-main" ref={cursorRef}></div>;

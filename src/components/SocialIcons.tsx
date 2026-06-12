@@ -12,6 +12,7 @@ import HoverLinks from "./HoverLinks";
 const SocialIcons = () => {
   useEffect(() => {
     const social = document.getElementById("social") as HTMLElement;
+    const cleanups: Array<() => void> = [];
 
     social.querySelectorAll("span").forEach((item) => {
       const elem = item as HTMLElement;
@@ -22,15 +23,14 @@ const SocialIcons = () => {
       let mouseY = rect.height / 2;
       let currentX = 0;
       let currentY = 0;
+      let rafId = 0;
 
       const updatePosition = () => {
         currentX += (mouseX - currentX) * 0.1;
         currentY += (mouseY - currentY) * 0.1;
-
         link.style.setProperty("--siLeft", `${currentX}px`);
         link.style.setProperty("--siTop", `${currentY}px`);
-
-        requestAnimationFrame(updatePosition);
+        rafId = requestAnimationFrame(updatePosition);
       };
 
       const onMouseMove = (e: MouseEvent) => {
@@ -47,13 +47,14 @@ const SocialIcons = () => {
       };
 
       document.addEventListener("mousemove", onMouseMove);
-
       updatePosition();
-
-      return () => {
-        elem.removeEventListener("mousemove", onMouseMove);
-      };
+      cleanups.push(() => {
+        document.removeEventListener("mousemove", onMouseMove);
+        cancelAnimationFrame(rafId);
+      });
     });
+
+    return () => cleanups.forEach((fn) => fn());
   }, []);
 
   return (
@@ -64,6 +65,7 @@ const SocialIcons = () => {
             href="https://github.com/swapnildahiphale"
             target="_blank"
             rel="noreferrer"
+            aria-label="GitHub profile"
           >
             <FaGithub />
           </a>
@@ -73,6 +75,7 @@ const SocialIcons = () => {
             href="https://www.linkedin.com/in/swapnil2233/"
             target="_blank"
             rel="noreferrer"
+            aria-label="LinkedIn profile"
           >
             <FaLinkedinIn />
           </a>
@@ -82,6 +85,7 @@ const SocialIcons = () => {
             href="https://www.youtube.com/@Bit-Savvy"
             target="_blank"
             rel="noreferrer"
+            aria-label="YouTube channel"
           >
             <FaYoutube />
           </a>
@@ -89,6 +93,7 @@ const SocialIcons = () => {
         <span>
           <a
             href="mailto:swapnil2233@yahoo.com"
+            aria-label="Email Swapnil"
           >
             <MdEmail />
           </a>
@@ -99,6 +104,7 @@ const SocialIcons = () => {
         href="/Swapnil-Dahiphale-Resume-April-2025.pdf"
         target="_blank"
         rel="noreferrer"
+        aria-label="Download resume"
       >
         <HoverLinks text="RESUME" />
         <span>

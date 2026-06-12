@@ -15,10 +15,10 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Staff SRE</h4>
-                <h5>VMO India Private Limited</h5>
+                <h3 className="career-role-title">Staff SRE</h3>
+                <p className="career-company">VMO India Private Limited</p>
               </div>
-              <h3>NOW</h3>
+              <p className="career-date">NOW</p>
             </div>
             <ul>
               <li>Led Call-AI acquisition, containerized services with bespoke CI/CD</li>
@@ -29,10 +29,10 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Staff SRE</h4>
-                <h5>Mobile Premier League (MPL)</h5>
+                <h3 className="career-role-title">Staff SRE</h3>
+                <p className="career-company">Mobile Premier League (MPL)</p>
               </div>
-              <h3>2019–23</h3>
+              <p className="career-date">2019–23</p>
             </div>
             <ul>
               <li>Migrated 100+ microservices to Kubernetes with Istio Service Mesh</li>
@@ -44,10 +44,10 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Founding Member &amp; DevOps Lead</h4>
-                <h5>Crevise Technologies (Acquired by MPL)</h5>
+                <h3 className="career-role-title">Founding Member &amp; DevOps Lead</h3>
+                <p className="career-company">Crevise Technologies (Acquired by MPL)</p>
               </div>
-              <h3>2016–19</h3>
+              <p className="career-date">2016–19</p>
             </div>
             <ul>
               <li>Designed HA, scalable AWS architectures from the ground up</li>
@@ -58,10 +58,10 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>DevOps Engineer</h4>
-                <h5>Whitehedge Technologies</h5>
+                <h3 className="career-role-title">DevOps Engineer</h3>
+                <p className="career-company">Whitehedge Technologies</p>
               </div>
-              <h3>2015–16</h3>
+              <p className="career-date">2015–16</p>
             </div>
             <ul>
               <li>Led cloud migration for Cathay Pacific as project lead & Ansible developer</li>
@@ -72,10 +72,10 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>DevOps Engineer</h4>
-                <h5>Webonise Labs (Haptiq)</h5>
+                <h3 className="career-role-title">DevOps Engineer</h3>
+                <p className="career-company">Webonise Labs (Haptiq)</p>
               </div>
-              <h3>2014–15</h3>
+              <p className="career-date">2014–15</p>
             </div>
             <ul>
               <li>Managed Linux servers; automated deployments with Webistrano & Capistrano</li>

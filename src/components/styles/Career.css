@@ -59,15 +59,15 @@
   padding-bottom: 0;
 }
 
-.career-info-box p,
-.career-info-box ul {
+.career-info-box > p,
+.career-info-box > ul {
   width: 40%;
   font-size: 18px;
   font-weight: 300;
   margin: 0;
 }
 
-.career-info-box ul {
+.career-info-box > ul {
   padding-left: 18px;
   display: flex;
   flex-direction: column;
@@ -76,19 +76,20 @@
 
 .career-info-in {
   display: flex;
-  width: 40%;
+  /* 45% so the role/company column keeps its width now that dates don't wrap */
+  width: 45%;
   justify-content: space-between;
   gap: 50px;
 }
 
-.career-info h3 {
+.career-info .career-date {
   font-size: 48px;
   margin: 0;
   font-weight: 500;
   line-height: 45px;
 }
 
-.career-info h4 {
+.career-info .career-role-title {
   font-size: 33px;
   line-height: 30px;
   letter-spacing: 0.8px;
@@ -96,7 +97,7 @@
   margin: 0;
 }
 
-.career-info h5 {
+.career-info .career-company {
   font-weight: 400;
   letter-spacing: 0.7px;
   font-size: 20px;
@@ -171,22 +172,22 @@
     line-height: 50px;
   }
 
-  .career-info h4 {
+  .career-info .career-role-title {
     font-size: 22px;
     line-height: 24px;
     width: 180px;
   }
 
-  .career-info h5 {
+  .career-info .career-company {
     font-size: 17px;
   }
 
-  .career-info h3 {
+  .career-info .career-date {
     font-size: 40px;
   }
 
-  .career-info-box p,
-  .career-info-box ul {
+  .career-info-box > p,
+  .career-info-box > ul {
     font-size: 14px;
   }
 
@@ -195,8 +196,8 @@
     gap: 20px;
   }
 
-  .career-info-box p,
-  .career-info-box ul {
+  .career-info-box > p,
+  .career-info-box > ul {
     width: 45%;
   }
 }
@@ -218,8 +219,8 @@
   }
 
   .career-info-in,
-  .career-info-box p,
-  .career-info-box ul {
+  .career-info-box > p,
+  .career-info-box > ul {
     width: 100%;
     padding-left: 10%;
     box-sizing: border-box;
@@ -250,13 +251,13 @@
     gap: 0px;
   }
 
-  .career-info h3 {
+  .career-info .career-date {
     font-size: 33px;
   }
 
   .career-info-in,
-  .career-info-box p,
-  .career-info-box ul {
+  .career-info-box > p,
+  .career-info-box > ul {
     padding-left: 5%;
   }
 
@@ -268,4 +269,8 @@
     place-items: inherit;
     justify-content: left;
   }
+}
+
+.career-info-in .career-date {
+  white-space: nowrap;
 }
