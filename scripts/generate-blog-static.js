@@ -2,8 +2,9 @@
 // The SPA still owns those routes for client-side nav; these files exist so
 // crawlers, LinkedIn unfurlers, and JS-disabled visitors see real content.
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
+import { writeFileSync, mkdirSync, existsSync } from "fs";
 import { join } from "path";
+import { parseBlogPosts, escapeHtml, formatDate } from "./lib/blog.js";
 
 const SITE_URL = "https://swapnil.one";
 const SOCIAL = {
@@ -12,42 +13,6 @@ const SOCIAL = {
   github: "https://github.com/swapnildahiphale/",
   opensre: "https://opensre.in",
 };
-
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
-function parseBlogPosts() {
-  const file = readFileSync("src/data/blogPosts.ts", "utf-8");
-  const re =
-    /\{\s*slug:\s*"([^"]+)",\s*title:\s*"([^"]+)",\s*date:\s*"([^"]+)",\s*description:\s*"([^"]+)",\s*content:\s*`([\s\S]*?)`,\s*linkedinUrl:\s*([^,]+),\s*tags:\s*\[([^\]]*)\]/g;
-  const posts = [];
-  let m;
-  while ((m = re.exec(file)) !== null) {
-    const [, slug, title, date, description, content, linkedinRaw, tagsRaw] = m;
-    const linkedinUrl =
-      linkedinRaw.trim() === "undefined"
-        ? null
-        : linkedinRaw.trim().replace(/^"|"$/g, "");
-    const tags = [...tagsRaw.matchAll(/"([^"]+)"/g)].map((t) => t[1]);
-    posts.push({ slug, title, date, description, content, linkedinUrl, tags });
-  }
-  posts.sort((a, b) => new Date(b.date) - new Date(a.date));
-  return posts;
-}
-
-function formatDate(dateStr) {
-  return new Date(dateStr).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
 
 const sharedStyles = `
   :root { --accent: #5eead4; --bg: #0a0e17; --fg: #eae5ec; }
