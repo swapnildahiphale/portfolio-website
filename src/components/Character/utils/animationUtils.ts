@@ -80,7 +80,23 @@ const setAnimations = (gltf: GLTF) => {
       hoverDiv.removeEventListener("mouseleave", onLeaveFace);
     };
   }
-  return { mixer, startIntro, hover };
+  let pulseAction: THREE.AnimationAction | null = null;
+  function browPulse() {
+    if (!pulseAction) {
+      pulseAction = createBoneAction(gltf, mixer, "browup", eyebrowBoneNames);
+      if (pulseAction) {
+        pulseAction.setLoop(THREE.LoopOnce, 1);
+        pulseAction.clampWhenFinished = false;
+      }
+    }
+    if (pulseAction) {
+      pulseAction.reset();
+      pulseAction.setEffectiveWeight(4);
+      pulseAction.fadeIn(0.2).play();
+      setTimeout(() => pulseAction && pulseAction.fadeOut(0.4), 600);
+    }
+  }
+  return { mixer, startIntro, hover, browPulse };
 };
 
 const createBoneAction = (

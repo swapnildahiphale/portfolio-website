@@ -24,7 +24,10 @@ const MainContainer = ({ children }: PropsWithChildren) => {
       setSplitText();
       setIsDesktopView(window.innerWidth > 1024);
     };
-    document.fonts.ready.then(() => resizeHandler());
+    document.fonts.ready.then(() => {
+      resizeHandler();
+      import("./utils/sectionReveals").then((m) => m.initSectionReveals());
+    });
     window.addEventListener("resize", resizeHandler);
     return () => {
       window.removeEventListener("resize", resizeHandler);

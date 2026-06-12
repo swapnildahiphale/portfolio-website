@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/Swapnil-Dahiphale-Resume-April-2025.pdf", "destination": "/resume.pdf", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

@@ -50,13 +50,13 @@ function formatDate(dateStr) {
 }
 
 const sharedStyles = `
-  :root { --accent: #b08eff; --bg: #0a0612; --fg: #eae5ec; }
+  :root { --accent: #5eead4; --bg: #0a0e17; --fg: #eae5ec; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--fg);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     line-height: 1.6;
   }
@@ -94,6 +94,7 @@ const sharedStyles = `
     article h1 { font-size: 28px; }
     article .content { font-size: 16px; }
   }
+  .read-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 10; }
 `;
 
 function siteFooter() {
@@ -106,6 +107,17 @@ function siteFooter() {
     <a href="${SOCIAL.github}" target="_blank" rel="noopener">GitHub</a>
     <a href="${SOCIAL.opensre}" target="_blank" rel="noopener">OpenSRE</a>
   </footer>`;
+}
+
+function siteHeader() {
+  return `
+  <header style="max-width:800px;margin:0 auto;padding:28px 24px 0;display:flex;justify-content:space-between;align-items:center;">
+    <a href="${SITE_URL}/" style="color:var(--fg);text-decoration:none;font-weight:700;letter-spacing:1px;">SD</a>
+    <nav style="display:flex;gap:20px;font-size:14px;">
+      <a href="${SITE_URL}/" style="color:var(--fg);text-decoration:none;">Home</a>
+      <a href="${SITE_URL}/blog" style="color:var(--accent);text-decoration:none;">Blog</a>
+    </nav>
+  </header>`;
 }
 
 function buildIndexHtml(posts) {
@@ -124,6 +136,9 @@ function buildIndexHtml(posts) {
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet" />
 <title>Blog — Swapnil Dahiphale</title>
 <meta name="description" content="Thoughts on SRE, AI engineering, and building OpenSRE." />
 <link rel="canonical" href="${SITE_URL}/blog" />
@@ -140,6 +155,7 @@ function buildIndexHtml(posts) {
 <style>${sharedStyles}</style>
 </head>
 <body>
+${siteHeader()}
 <main class="container">
   <a class="back-link" href="${SITE_URL}/">&larr; Back to Portfolio</a>
   <header class="page-header">
@@ -180,6 +196,9 @@ function buildPostHtml(post) {
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet" />
 <title>${escapeHtml(post.title)} — Swapnil Dahiphale</title>
 <meta name="description" content="${escapeHtml(post.description)}" />
 <link rel="canonical" href="${url}" />
@@ -198,6 +217,8 @@ function buildPostHtml(post) {
 <style>${sharedStyles}</style>
 </head>
 <body>
+${siteHeader()}
+<div class="read-progress"></div>
 <main class="container">
   <a class="back-link" href="${SITE_URL}/blog">&larr; Back to Blog</a>
   <article>
@@ -211,6 +232,18 @@ function buildPostHtml(post) {
   </article>
 </main>
 ${siteFooter()}
+<script>
+  (function () {
+    var bar = document.querySelector(".read-progress");
+    var onScroll = function () {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    };
+    document.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
 </body>
 </html>
 `;
