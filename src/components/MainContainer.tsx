@@ -9,6 +9,7 @@ import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import setSplitText from "./utils/splitText";
+import { useLoading } from "../context/LoadingProvider";
 
 const TechStack = lazy(() => import("./TechStack"));
 
@@ -16,6 +17,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
   const [isDesktopView, setIsDesktopView] = useState<boolean>(
     window.innerWidth > 1024
   );
+  const { setLoading } = useLoading();
 
   useEffect(() => {
     const resizeHandler = () => {
@@ -29,6 +31,18 @@ const MainContainer = ({ children }: PropsWithChildren) => {
     };
   }, [isDesktopView]);
 
+  useEffect(() => {
+    if (!isDesktopView) {
+      // No 3D model on mobile: complete the loading flow and build the
+      // scroll timelines the character loader would otherwise create.
+      setLoading(100);
+      import("./utils/GsapScroll").then(({ setAllTimeline, setMobileTimelines }) => {
+        setAllTimeline();
+        setMobileTimelines();
+      });
+    }
+  }, [isDesktopView, setLoading]);
+
   return (
     <div className="container-main">
       <Cursor />
@@ -38,7 +52,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <div className="container-main">
-            <Landing>{!isDesktopView && children}</Landing>
+            <Landing showPoster={!isDesktopView} />
             <About />
             <WhatIDo />
             <Career />

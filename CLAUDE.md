@@ -32,7 +32,7 @@ The 3D character scene uses **raw Three.js** — not React Three Fiber for scene
 
 ### Page Sections
 
-`MainContainer.tsx` composes all sections. `CharacterModel` and `TechStack` are lazy-loaded via `React.lazy`. On mobile (<1024px), the 3D character is hidden.
+`MainContainer.tsx` composes all sections. `CharacterModel` and `TechStack` are lazy-loaded via `React.lazy`. On mobile (≤1024px), the 3D scene is not mounted at all — Landing shows a static poster image instead; MainContainer completes the loading flow and builds scroll timelines via setAllTimeline()/setMobileTimelines().
 
 ### State Management
 
