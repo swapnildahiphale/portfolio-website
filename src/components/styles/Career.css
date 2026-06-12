@@ -269,3 +269,7 @@
     justify-content: left;
   }
 }
+
+.career-info-in .career-date {
+  white-space: nowrap;
+}
