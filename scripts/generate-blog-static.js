@@ -94,6 +94,7 @@ const sharedStyles = `
     article h1 { font-size: 28px; }
     article .content { font-size: 16px; }
   }
+  .read-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 10; }
 `;
 
 function siteFooter() {
@@ -217,6 +218,7 @@ function buildPostHtml(post) {
 </head>
 <body>
 ${siteHeader()}
+<div class="read-progress"></div>
 <main class="container">
   <a class="back-link" href="${SITE_URL}/blog">&larr; Back to Blog</a>
   <article>
@@ -230,6 +232,18 @@ ${siteHeader()}
   </article>
 </main>
 ${siteFooter()}
+<script>
+  (function () {
+    var bar = document.querySelector(".read-progress");
+    var onScroll = function () {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    };
+    document.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
 </body>
 </html>
 `;
