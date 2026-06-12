@@ -1,6 +1,7 @@
 import { SplitText } from "gsap/SplitText";
 import gsap from "gsap";
 import { smoother } from "../Navbar";
+import { prefersReducedMotion } from "./motion";
 
 export function initialFX() {
   document.body.style.overflowY = "auto";
@@ -13,7 +14,7 @@ export function initialFX() {
   });
 
   var landingText = new SplitText(
-    [".landing-intro h2", ".landing-intro h1"],
+    [".landing-intro .landing-greet", ".landing-intro h1"],
     {
       type: "chars,lines",
       linesClass: "split-line",
@@ -77,8 +78,10 @@ export function initialFX() {
   var landingText4 = new SplitText(".landing-h2-1", TextProps);
   var landingText5 = new SplitText(".landing-h2-2", TextProps);
 
-  LoopText3(landingText2, landingText3, landingText6);
-  LoopText(landingText4, landingText5);
+  if (!prefersReducedMotion()) {
+    LoopText3(landingText2, landingText3, landingText6);
+    LoopText(landingText4, landingText5);
+  }
 }
 
 function LoopText3(Text1: SplitText, Text2: SplitText, Text3: SplitText) {

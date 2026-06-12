@@ -38,7 +38,7 @@ const Work = () => {
                 <div className="carousel-content">
                   <div className="carousel-info">
                     <div className="carousel-details">
-                      <h4>OpenSRE</h4>
+                      <h3 className="carousel-title">OpenSRE</h3>
                       <p className="carousel-category">Agentic AI / SRE</p>
                       <p className="carousel-description">
                         An open-source autonomous AI platform that investigates

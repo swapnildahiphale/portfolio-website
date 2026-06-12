@@ -44,11 +44,11 @@
 
 @keyframes loadingCircle {
   0% {
-    transform: translate(-95%, -75%) rotateZ(0deg);
+    transform: translate(-115%, -85%) rotateZ(0deg);
   }
 
   100% {
-    transform: translate(-95%, -75%) rotateZ(360deg);
+    transform: translate(-115%, -85%) rotateZ(360deg);
   }
 }
 
@@ -175,7 +175,7 @@
   left: 0;
 }
 
-.landing-intro h2 {
+.landing-intro .landing-greet {
   margin: 0;
   color: var(--accentColor);
   font-size: 22px;
@@ -280,7 +280,7 @@ h2.landing-info-h2 {
     font-size: 18px;
   }
 
-  .landing-intro h2 {
+  .landing-intro .landing-greet {
     font-size: 18px;
   }
 
@@ -304,7 +304,7 @@ h2.landing-info-h2 {
     height: 80vh;
   }
 
-  .landing-intro h2 {
+  .landing-intro .landing-greet {
     font-size: 25px;
   }
 
@@ -378,7 +378,7 @@ h2.landing-info-h2 {
 }
 
 @media screen and (min-width: 1600px) {
-  .landing-intro h2 {
+  .landing-intro .landing-greet {
     font-size: 35px;
   }
 

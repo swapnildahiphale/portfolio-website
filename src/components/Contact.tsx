@@ -62,12 +62,12 @@ const Contact = () => {
             </a>
           </div>
           <div className="contact-box">
-            <h2>
+            <p className="contact-credit">
               Designed and Developed <br /> by <span>Swapnil Dahiphale</span>
-            </h2>
-            <h5>
+            </p>
+            <p className="contact-copyright">
               <MdCopyright /> 2026
-            </h5>
+            </p>
           </div>
         </div>
       </div>
