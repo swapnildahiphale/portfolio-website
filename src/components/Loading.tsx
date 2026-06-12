@@ -20,17 +20,19 @@ const Loading = ({ percent }: { percent: number }) => {
   }
 
   useEffect(() => {
-    import("./utils/initialFX").then((module) => {
-      if (isLoaded) {
-        setClicked(true);
-        setTimeout(() => {
-          if (module.initialFX) {
-            module.initialFX();
-          }
-          setIsLoading(false);
-        }, 600);
+    Promise.all([import("./utils/initialFX"), document.fonts.ready]).then(
+      ([module]) => {
+        if (isLoaded) {
+          setClicked(true);
+          setTimeout(() => {
+            if (module.initialFX) {
+              module.initialFX();
+            }
+            setIsLoading(false);
+          }, 600);
+        }
       }
-    });
+    );
   }, [isLoaded]);
 
   function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
