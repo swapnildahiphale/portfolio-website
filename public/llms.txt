@@ -1,0 +1,35 @@
+# Swapnil Dahiphale — SRE & AI Engineer
+
+> Personal site of Swapnil Dahiphale: Staff SRE and AI engineer, creator of OpenSRE
+> (https://opensre.in), an open-source autonomous AI platform for production incident
+> investigation. Site covers SRE, Kubernetes, platform engineering, observability,
+> and agentic AI infrastructure.
+
+## Pages
+- [Home](https://swapnil.one/): profile, career history, projects
+- [Blog](https://swapnil.one/blog): posts on SRE and AI engineering
+- [Resume](https://swapnil.one/resume.pdf)
+
+## Blog posts
+- [Introducing OpenSRE — AI-Powered Incident Investigation](https://swapnil.one/blog/introducing-opensre): Open-source AI SRE platform that investigates production incidents using episodic memory and knowledge graphs.
+- [Cloudflare is Down, Again!](https://swapnil.one/blog/cloudflare-is-down-again): Another Cloudflare outage and what it means for teams relying on a single CDN provider for production traffic.
+- [TOON: Cutting LLM Token Costs by 40–60%](https://swapnil.one/blog/toon-token-oriented-object-notation-llm-costs): TOON replaces redundant JSON keys with a schema-once format, cutting LLM token usage by 40-60% on structured data.
+- [The AI 2027 Scenario: Are We Moving Too Fast?](https://swapnil.one/blog/ai-2027-scenario-moving-too-fast): Two paths for AI development both look bad. Are we moving too fast, too slow, or just making it up as we go?
+- [My Serverless Portfolio Website is Live](https://swapnil.one/blog/serverless-portfolio-website-production): Building and shipping a personal portfolio website on AWS Lambda and API Gateway in a weekend.
+- [Earned RedHat Delivery Specialist – Cloud Automation](https://swapnil.one/blog/redhat-delivery-specialist-cloud-automation): Earning the RedHat Delivery Specialist certification for cloud infrastructure automation with Ansible and CloudForms.
+- [Earned RedHat Delivery Specialist – PaaS Certifications](https://swapnil.one/blog/redhat-delivery-specialist-paas-certifications): Certified in RedHat PaaS and PaaS Development, covering OpenShift container platform operations and app deployment.
+- [Speaking at DevOps++ Global Summit 2017](https://swapnil.one/blog/speaking-at-devops-global-summit-2017): Co-presenting Windows Automation with Ansible at DevOps++ Global Summit 2017 in Pune with Lokesh Jawane.
+- [Join Me at DevOps++ Global Summit 2017 — Windows Automation with Ansible](https://swapnil.one/blog/windows-automation-ansible-devops-summit-2017): Pre-conference post for my DevOps++ Global Summit 2017 talk on automating Windows infrastructure with Ansible.
+- [Take Our DevOps Assessment Quiz for a Free Conference Pass](https://swapnil.one/blog/devops-assessment-quiz-free-conference-pass): A DevOps maturity quiz we built to give away conference passes to the doppa17 DevOps event in Pune.
+- [Continuous Integration for Salesforce](https://swapnil.one/blog/continuous-integration-for-salesforce): Why CI/CD for Salesforce is harder than it looks: metadata-driven code, no native Git, and org-dependent state.
+- [Calculate Your DevOps Readiness Score](https://swapnil.one/blog/calculate-your-devops-readiness-score): A simple framework for measuring DevOps maturity across culture, automation, measurement, and sharing.
+- [I'm Now a Certified Jenkins Engineer](https://swapnil.one/blog/certified-jenkins-engineer): Becoming one of the first Certified Jenkins Engineers and what the exam actually tests about CI/CD pipelines.
+- [Passed the AWS Solutions Architect Associate Exam](https://swapnil.one/blog/passed-aws-solutions-architect-associate): Passing the AWS Solutions Architect Associate exam and what it covers: VPC, EC2, S3, RDS, and distributed systems.
+- [DevOps Talks in Bangalore](https://swapnil.one/blog/devops-talk-bangalore-conference): Speaking about DevOps practices and container orchestration at meetups in Bangalore, India.
+- [Are Unikernels Unfit for Production?](https://swapnil.one/blog/are-unikernels-unfit-for-production): Bryan Cantrill's case against unikernels: you get a tiny attack surface but lose every debugging tool that matters.
+- [AWS ECS and Jenkins Build Pipeline at Pune DevOps Meet](https://swapnil.one/blog/aws-ecs-jenkins-build-pipeline-pune-devops): Live demo of a CI/CD pipeline from Git push to ECS deployment using Jenkins and EC2 at the Pune DevOps meetup.
+
+## Elsewhere
+- [OpenSRE](https://opensre.in)
+- [GitHub](https://github.com/swapnildahiphale)
+- [LinkedIn](https://www.linkedin.com/in/swapnil2233/)

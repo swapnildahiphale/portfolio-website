@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "node scripts/generate-blog-index.js && tsc -b && node scripts/generate-sitemap.js && node scripts/generate-rss.js && vite build && node scripts/generate-blog-static.js",
+    "build": "node scripts/generate-blog-index.js && tsc -b && node scripts/generate-sitemap.js && node scripts/generate-rss.js && node scripts/generate-llms.js && vite build && node scripts/generate-blog-static.js",
     "lint": "eslint .",
     "preview": "vite preview"
   },
