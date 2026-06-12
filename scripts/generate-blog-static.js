@@ -117,6 +117,7 @@ function buildIndexHtml(posts) {
 <meta name="twitter:description" content="Thoughts on SRE, AI engineering, and building OpenSRE." />
 <meta name="twitter:image" content="${SITE_URL}/og-image.png" />
 <link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="alternate" type="application/rss+xml" title="Swapnil Dahiphale — Blog" href="https://swapnil.one/rss.xml" />
 <style>${sharedStyles}</style>
 </head>
 <body>
@@ -146,14 +147,26 @@ function buildPostHtml(post) {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
+    dateModified: post.date,
     keywords: post.tags.join(", "),
     inLanguage: "en",
     url,
+    image: `${SITE_URL}/og/blog/${post.slug}.png`,
     wordCount,
     articleBody: plain.slice(0, 500),
     author: { "@type": "Person", name: "Swapnil Dahiphale", url: SITE_URL },
     publisher: { "@type": "Person", name: "Swapnil Dahiphale" },
     mainEntityOfPage: url,
+  };
+
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+      { "@type": "ListItem", position: 3, name: post.title, item: url },
+    ],
   };
 
   return `<!DOCTYPE html>
@@ -171,14 +184,18 @@ function buildPostHtml(post) {
 <meta property="og:url" content="${url}" />
 <meta property="og:title" content="${escapeHtml(post.title)}" />
 <meta property="og:description" content="${escapeHtml(post.description)}" />
-<meta property="og:image" content="${SITE_URL}/og-image.png" />
+<meta property="og:image" content="${SITE_URL}/og/blog/${post.slug}.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta property="article:published_time" content="${post.date}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="${escapeHtml(post.title)}" />
 <meta name="twitter:description" content="${escapeHtml(post.description)}" />
-<meta name="twitter:image" content="${SITE_URL}/og-image.png" />
+<meta name="twitter:image" content="${SITE_URL}/og/blog/${post.slug}.png" />
 <link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="alternate" type="application/rss+xml" title="Swapnil Dahiphale — Blog" href="https://swapnil.one/rss.xml" />
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+<script type="application/ld+json">${JSON.stringify(breadcrumbs)}</script>
 <style>${sharedStyles}</style>
 </head>
 <body>

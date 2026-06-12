@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Swapnil Dahiphale — Blog</title>
+    <link>https://swapnil.one/blog</link>
+    <atom:link href="https://swapnil.one/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>Thoughts on SRE, AI engineering, and building OpenSRE.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 12 Jun 2026 18:22:13 GMT</lastBuildDate>
+    <item>
+      <title>Introducing OpenSRE — AI-Powered Incident Investigation</title>
+      <link>https://swapnil.one/blog/introducing-opensre</link>
+      <guid isPermaLink="true">https://swapnil.one/blog/introducing-opensre</guid>
+      <pubDate>Tue, 07 Apr 2026 00:00:00 GMT</pubDate>
+      <description>Open-source AI SRE platform that investigates production incidents using episodic memory and knowledge graphs.</description>
+      <category>OpenSRE</category><category>AI</category><category>SRE</category><category>incident response</category><category>open source</category>
+    </item>
+    <item>
+      <title>Cloudflare is Down, Again!</title>
+      <link>https://swapnil.one/blog/cloudflare-is-down-again</link>
+      <guid isPermaLink="true">https://swapnil.one/blog/cloudflare-is-down-again</guid>
+      <pubDate>Tue, 25 Nov 2025 00:00:00 GMT</pubDate>
+      <description>Another Cloudflare outage and what it means for teams relying on a single CDN provider for production traffic.</description>
+      <category>SRE</category><category>reliability</category><category>outage</category><category>Cloudflare</category>
+    </item>
+    <item>
+      <title>TOON: Cutting LLM Token Costs by 40–60%</title>
+      <link>https://swapnil.one/blog/toon-token-oriented-object-notation-llm-costs</link>
+      <guid isPermaLink="true">https://swapnil.one/blog/toon-token-oriented-object-notation-llm-costs</guid>
+      <pubDate>Mon, 24 Nov 2025 00:00:00 GMT</pubDate>
+      <description>TOON replaces redundant JSON keys with a schema-once format, cutting LLM token usage by 40-60% on structured data.</description>
+      <category>AI</category><category>LLM</category><category>token optimization</category><category>TOON</category><category>cost</category>
+    </item>
+    <item>
+      <title>The AI 2027 Scenario: Are We Moving Too Fast?</title>
+      <link>https://swapnil.one/blog/ai-2027-scenario-moving-too-fast</link>
+      <guid isPermaLink="true">https://swapnil.one/blog/ai-2027-scenario-moving-too-fast</guid>
+      <pubDate>Mon, 15 Sep 2025 00:00:00 GMT</pubDate>
+      <description>Two paths for AI development both look bad. Are we moving too fast, too slow, or just making it up as we go?</description>
+      <category>AI</category><category>future</category><category>AI safety</category><category>opinion</category>
+    </item>
+    <item>
+      <title>My Serverless Portfolio Website is Live</title>
+      <link>https://swapnil.one/blog/serverless-portfolio-website-production</link>
+      <guid isPermaLink="true">https://swapnil.one/blog/serverless-portfolio-website-production</guid>
+      <pubDate>Mon, 01 Apr 2019 00:00:00 GMT</pubDate>
+      <description>Building and shipping a personal portfolio website on AWS Lambda and API Gateway in a weekend.</description>
+      <category>serverless</category><category>AWS</category><category>portfolio</category><category>cloud</category>
+    </item>
+    <item>
+      <title>Earned RedHat Delivery Specialist – Cloud Automation</title>
+      <link>https://swapnil.one/blog/redhat-delivery-specialist-cloud-automation</link>
+      <guid isPermaLink="true">https://swapnil.one/blog/redhat-delivery-specialist-cloud-automation</guid>
+      <pubDate>Thu, 01 Mar 2018 00:00:00 GMT</pubDate>
+      <description>Earning the RedHat Delivery Specialist certification for cloud infrastructure automation with Ansible and CloudForms.</description>
+      <category>RedHat</category><category>certification</category><category>cloud</category><category>automation</category><category>DevOps</category>
+    </item>
+    <item>
+      <title>Earned RedHat Delivery Specialist – PaaS Certifications</title>
+      <link>https://swapnil.one/blog/redhat-delivery-specialist-paas-certifications</link>
+      <guid isPermaLink="true">https://swapnil.one/blog/redhat-delivery-specialist-paas-certifications</guid>
+      <pubDate>Thu, 01 Feb 2018 00:00:00 GMT</pubDate>
+      <description>Certified in RedHat PaaS and PaaS Development, covering OpenShift container platform operations and app deployment.</description>
+      <category>RedHat</category><category>certification</category><category>PaaS</category><category>OpenShift</category><category>cloud</category>
+    </item>
+    <item>
+      <title>Speaking at DevOps++ Global Summit 2017</title>
+      <link>https://swapnil.one/blog/speaking-at-devops-global-summit-2017</link>
+      <guid isPermaLink="true">https://swapnil.one/blog/speaking-at-devops-global-summit-2017</guid>
+      <pubDate>Tue, 12 Sep 2017 00:00:00 GMT</pubDate>
+      <description>Co-presenting Windows Automation with Ansible at DevOps++ Global Summit 2017 in Pune with Lokesh Jawane.</description>
+      <category>DevOps</category><category>Ansible</category><category>Windows</category><category>automation</category><category>conference</category><category>DevOps++ 2017</category>
+    </item>
+    <item>
+      <title>Join Me at DevOps++ Global Summit 2017 — Windows Automation with Ansible</title>
+      <link>https://swapnil.one/blog/windows-automation-ansible-devops-summit-2017</link>
+      <guid isPermaLink="true">https://swapnil.one/blog/windows-automation-ansible-devops-summit-2017</guid>
+      <pubDate>Tue, 05 Sep 2017 00:00:00 GMT</pubDate>
+      <description>Pre-conference post for my DevOps++ Global Summit 2017 talk on automating Windows infrastructure with Ansible.</description>
+      <category>DevOps</category><category>Ansible</category><category>Windows</category><category>automation</category><category>conference</category>
+    </item>
+    <item>
+      <title>Take Our DevOps Assessment Quiz for a Free Conference Pass</title>
+      <link>https://swapnil.one/blog/devops-assessment-quiz-free-conference-pass</link>
+      <guid isPermaLink="true">https://swapnil.one/blog/devops-assessment-quiz-free-conference-pass</guid>
+      <pubDate>Fri, 25 Aug 2017 00:00:00 GMT</pubDate>
+      <description>A DevOps maturity quiz we built to give away conference passes to the doppa17 DevOps event in Pune.</description>
+      <category>DevOps</category><category>conference</category><category>Pune</category><category>DevOps++ 2017</category>
+    </item>
+    <item>
+      <title>Continuous Integration for Salesforce</title>
+      <link>https://swapnil.one/blog/continuous-integration-for-salesforce</link>
+      <guid isPermaLink="true">https://swapnil.one/blog/continuous-integration-for-salesforce</guid>
+      <pubDate>Mon, 01 May 2017 00:00:00 GMT</pubDate>
+      <description>Why CI/CD for Salesforce is harder than it looks: metadata-driven code, no native Git, and org-dependent state.</description>
+      <category>Salesforce</category><category>CI/CD</category><category>DevOps</category><category>automation</category>
+    </item>
+    <item>
+      <title>Calculate Your DevOps Readiness Score</title>
+      <link>https://swapnil.one/blog/calculate-your-devops-readiness-score</link>
+      <guid isPermaLink="true">https://swapnil.one/blog/calculate-your-devops-readiness-score</guid>
+      <pubDate>Sun, 01 Jan 2017 00:00:00 GMT</pubDate>
+      <description>A simple framework for measuring DevOps maturity across culture, automation, measurement, and sharing.</description>
+      <category>DevOps</category><category>maturity</category><category>assessment</category><category>culture</category>
+    </item>
+    <item>
+      <title>I&#39;m Now a Certified Jenkins Engineer</title>
+      <link>https://swapnil.one/blog/certified-jenkins-engineer</link>
+      <guid isPermaLink="true">https://swapnil.one/blog/certified-jenkins-engineer</guid>
+      <pubDate>Fri, 01 Apr 2016 00:00:00 GMT</pubDate>
+      <description>Becoming one of the first Certified Jenkins Engineers and what the exam actually tests about CI/CD pipelines.</description>
+      <category>Jenkins</category><category>certification</category><category>CI/CD</category><category>DevOps</category>
+    </item>
+    <item>
+      <title>Passed the AWS Solutions Architect Associate Exam</title>
+      <link>https://swapnil.one/blog/passed-aws-solutions-architect-associate</link>
+      <guid isPermaLink="true">https://swapnil.one/blog/passed-aws-solutions-architect-associate</guid>
+      <pubDate>Mon, 01 Feb 2016 00:00:00 GMT</pubDate>
+      <description>Passing the AWS Solutions Architect Associate exam and what it covers: VPC, EC2, S3, RDS, and distributed systems.</description>
+      <category>AWS</category><category>certification</category><category>cloud</category><category>architecture</category>
+    </item>
+    <item>
+      <title>DevOps Talks in Bangalore</title>
+      <link>https://swapnil.one/blog/devops-talk-bangalore-conference</link>
+      <guid isPermaLink="true">https://swapnil.one/blog/devops-talk-bangalore-conference</guid>
+      <pubDate>Tue, 15 Dec 2015 00:00:00 GMT</pubDate>
+      <description>Speaking about DevOps practices and container orchestration at meetups in Bangalore, India.</description>
+      <category>DevOps</category><category>speaking</category><category>Bangalore</category><category>meetup</category>
+    </item>
+    <item>
+      <title>Are Unikernels Unfit for Production?</title>
+      <link>https://swapnil.one/blog/are-unikernels-unfit-for-production</link>
+      <guid isPermaLink="true">https://swapnil.one/blog/are-unikernels-unfit-for-production</guid>
+      <pubDate>Sun, 01 Nov 2015 00:00:00 GMT</pubDate>
+      <description>Bryan Cantrill&#39;s case against unikernels: you get a tiny attack surface but lose every debugging tool that matters.</description>
+      <category>unikernels</category><category>production</category><category>SRE</category><category>containers</category><category>ops</category>
+    </item>
+    <item>
+      <title>AWS ECS and Jenkins Build Pipeline at Pune DevOps Meet</title>
+      <link>https://swapnil.one/blog/aws-ecs-jenkins-build-pipeline-pune-devops</link>
+      <guid isPermaLink="true">https://swapnil.one/blog/aws-ecs-jenkins-build-pipeline-pune-devops</guid>
+      <pubDate>Tue, 01 Sep 2015 00:00:00 GMT</pubDate>
+      <description>Live demo of a CI/CD pipeline from Git push to ECS deployment using Jenkins and EC2 at the Pune DevOps meetup.</description>
+      <category>AWS</category><category>ECS</category><category>Jenkins</category><category>CI/CD</category><category>DevOps</category><category>Pune</category>
+    </item>
+  </channel>
+</rss>
