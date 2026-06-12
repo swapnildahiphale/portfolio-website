@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import gsap from "gsap";
 import setCharacter from "./utils/character";
 import setLighting from "./utils/lighting";
 import { useLoading } from "../../context/LoadingProvider";
@@ -44,6 +45,7 @@ const Scene = () => {
 
       let headBone: THREE.Object3D | null = null;
       let onWindowResize: (() => void) | null = null;
+      let onCharClick: (() => void) | null = null;
       let screenLight: any | null = null;
       let mixer: THREE.AnimationMixer;
 
@@ -64,6 +66,19 @@ const Scene = () => {
           scene.add(character);
           headBone = character.getObjectByName("spine006") || null;
           screenLight = character.getObjectByName("screenlight") || null;
+          onCharClick = () => {
+            animations.browPulse();
+            if (headBone) {
+              gsap.to(headBone.rotation, {
+                x: headBone.rotation.x + 0.12,
+                duration: 0.18,
+                yoyo: true,
+                repeat: 1,
+                ease: "power2.inOut",
+              });
+            }
+          };
+          hoverDivRef.current?.addEventListener("click", onCharClick);
           progress.loaded().then(() => {
             setTimeout(() => {
               light.turnOnLights();
@@ -137,6 +152,7 @@ const Scene = () => {
       animate();
       return () => {
         clearTimeout(debounce);
+        if (onCharClick) hoverDivRef.current?.removeEventListener("click", onCharClick);
         document.removeEventListener("mousemove", onMouseMoveDoc);
         if (onWindowResize) window.removeEventListener("resize", onWindowResize);
         if (landingDiv) {
