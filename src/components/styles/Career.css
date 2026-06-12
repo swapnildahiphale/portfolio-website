@@ -59,15 +59,15 @@
   padding-bottom: 0;
 }
 
-.career-info-box p,
-.career-info-box ul {
+.career-info-box > p,
+.career-info-box > ul {
   width: 40%;
   font-size: 18px;
   font-weight: 300;
   margin: 0;
 }
 
-.career-info-box ul {
+.career-info-box > ul {
   padding-left: 18px;
   display: flex;
   flex-direction: column;
@@ -76,7 +76,8 @@
 
 .career-info-in {
   display: flex;
-  width: 40%;
+  /* 45% so the role/company column keeps its width now that dates don't wrap */
+  width: 45%;
   justify-content: space-between;
   gap: 50px;
 }
@@ -185,8 +186,8 @@
     font-size: 40px;
   }
 
-  .career-info-box p,
-  .career-info-box ul {
+  .career-info-box > p,
+  .career-info-box > ul {
     font-size: 14px;
   }
 
@@ -195,8 +196,8 @@
     gap: 20px;
   }
 
-  .career-info-box p,
-  .career-info-box ul {
+  .career-info-box > p,
+  .career-info-box > ul {
     width: 45%;
   }
 }
@@ -218,8 +219,8 @@
   }
 
   .career-info-in,
-  .career-info-box p,
-  .career-info-box ul {
+  .career-info-box > p,
+  .career-info-box > ul {
     width: 100%;
     padding-left: 10%;
     box-sizing: border-box;
@@ -255,8 +256,8 @@
   }
 
   .career-info-in,
-  .career-info-box p,
-  .career-info-box ul {
+  .career-info-box > p,
+  .career-info-box > ul {
     padding-left: 5%;
   }
 
