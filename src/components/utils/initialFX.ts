@@ -13,15 +13,21 @@ export function initialFX() {
     delay: 1,
   });
 
-  var landingText = new SplitText(
-    [".landing-intro .landing-greet", ".landing-intro h1"],
-    {
-      type: "chars,lines",
-      linesClass: "split-line",
-    }
-  );
+  // The greet <p> is aria-hidden (aria-label is prohibited on <p>); the h1
+  // keeps SplitText's default aria-label so its accessible name survives the split.
+  // Vars passed via variables: gsap's TS types don't know `aria` yet (runtime does).
+  const greetSplitVars = {
+    type: "chars,lines",
+    linesClass: "split-line",
+    aria: "none",
+  };
+  var landingGreet = new SplitText(".landing-intro .landing-greet", greetSplitVars);
+  var landingName = new SplitText(".landing-intro h1", {
+    type: "chars,lines",
+    linesClass: "split-line",
+  });
   gsap.fromTo(
-    landingText.chars,
+    [...landingGreet.chars, ...landingName.chars],
     { opacity: 0, y: 80, filter: "blur(5px)" },
     {
       opacity: 1,
@@ -34,7 +40,13 @@ export function initialFX() {
     }
   );
 
-  let TextProps = { type: "chars,lines", linesClass: "split-h2" };
+  // aria: "none" — these targets are divs inside an aria-hidden block;
+  // SplitText's default aria-label is prohibited on plain divs.
+  let TextProps = {
+    type: "chars,lines",
+    linesClass: "split-h2",
+    aria: "none",
+  };
 
   var landingText2 = new SplitText(".landing-h2-info", TextProps);
   gsap.fromTo(

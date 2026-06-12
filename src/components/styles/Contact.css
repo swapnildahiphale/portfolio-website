@@ -56,7 +56,8 @@ a.contact-social {
   line-height: 20px;
   display: flex;
   gap: 10px;
-  opacity: 0.5;
+  /* 0.5 lands at 4.29:1 against the page background — below WCAG AA */
+  opacity: 0.6;
 }
 
 @media only screen and (max-width: 1600px) {

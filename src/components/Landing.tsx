@@ -6,14 +6,19 @@ const Landing = ({ showPoster = false }: { showPoster?: boolean }) => {
       <div className="landing-section" id="landingDiv">
         <div className="landing-container">
           <div className="landing-intro">
-            <p className="landing-greet">Hello! I'm</p>
+            {/* Decorative greeting: the h1 carries the accessible name */}
+            <p className="landing-greet" aria-hidden="true">
+              Hello! I'm
+            </p>
             <h1>
               SWAPNIL
               <br />
               <span>DAHIPHALE</span>
             </h1>
           </div>
-          <div className="landing-info">
+          {/* Rotating taglines are split into per-char divs by GSAP — hide the
+              animation soup from assistive tech */}
+          <div className="landing-info" aria-hidden="true">
             <h2 className="landing-info-h2">
               <div className="landing-h2-1">Build</div>
               <div className="landing-h2-2">Scale</div>
