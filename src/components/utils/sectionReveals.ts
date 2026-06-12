@@ -5,8 +5,10 @@ import { prefersReducedMotion } from "./motion";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
+// .about-me .title is intentionally absent: setSplitText() already gives
+// every .title element a char-level reveal; double-splitting one node breaks
+// on ScrollTrigger refresh re-splits.
 const SELECTORS = [
-  ".about-me .title",
   ".career-container > h2",
   ".work-container > h2",
   ".contact-container > h3",
