@@ -32,7 +32,7 @@ const Scene = () => {
         antialias: true,
       });
       renderer.setSize(container.width, container.height);
-      renderer.setPixelRatio(window.devicePixelRatio);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1;
       canvasDiv.current.appendChild(renderer.domElement);
@@ -108,8 +108,18 @@ const Scene = () => {
         landingDiv.addEventListener("touchstart", onTouchStart);
         landingDiv.addEventListener("touchend", onTouchEnd);
       }
+      let renderEnabled = true;
+      const visObserver = new IntersectionObserver(
+        ([entry]) => { renderEnabled = entry.isIntersecting; },
+        { threshold: 0 }
+      );
+      if (canvasDiv.current) visObserver.observe(canvasDiv.current);
+      const onVisibility = () => { renderEnabled = !document.hidden; };
+      document.addEventListener("visibilitychange", onVisibility);
+
       const animate = () => {
         requestAnimationFrame(animate);
+        if (!renderEnabled) return;
         if (headBone) {
           handleHeadRotation(
             headBone,
@@ -129,6 +139,8 @@ const Scene = () => {
       };
       animate();
       return () => {
+        visObserver.disconnect();
+        document.removeEventListener("visibilitychange", onVisibility);
         clearTimeout(debounce);
         scene.clear();
         renderer.dispose();
