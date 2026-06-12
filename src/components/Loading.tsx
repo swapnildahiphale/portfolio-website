@@ -15,22 +15,24 @@ const Loading = ({ percent }: { percent: number }) => {
       setLoaded(true);
       setTimeout(() => {
         setIsLoaded(true);
-      }, 1000);
-    }, 600);
+      }, 500);
+    }, 300);
   }
 
   useEffect(() => {
-    import("./utils/initialFX").then((module) => {
-      if (isLoaded) {
-        setClicked(true);
-        setTimeout(() => {
-          if (module.initialFX) {
-            module.initialFX();
-          }
-          setIsLoading(false);
-        }, 900);
+    Promise.all([import("./utils/initialFX"), document.fonts.ready]).then(
+      ([module]) => {
+        if (isLoaded) {
+          setClicked(true);
+          setTimeout(() => {
+            if (module.initialFX) {
+              module.initialFX();
+            }
+            setIsLoading(false);
+          }, 600);
+        }
       }
-    });
+    );
   }, [isLoaded]);
 
   function handleMouseMove(e: React.MouseEvent<HTMLElement>) {

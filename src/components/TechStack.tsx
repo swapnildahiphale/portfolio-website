@@ -355,20 +355,22 @@ const TechStack = () => {
   const mouseWorld = useRef(new THREE.Vector3());
   const mouseActive = useRef(false);
   const particles = useParticles(LOGO_URLS.length);
+  const wrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const workEl = document.getElementById("work");
-      if (!workEl) return;
-      const threshold = workEl.getBoundingClientRect().top;
-      setIsActive(window.scrollY > threshold);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const el = wrapRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setIsActive(entry.isIntersecting),
+      { threshold: 0.1 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   return (
     <div
+      ref={wrapRef}
       className="techstack"
       onPointerEnter={() => { mouseActive.current = true; }}
       onPointerLeave={() => { mouseActive.current = false; }}
@@ -380,6 +382,7 @@ const TechStack = () => {
         camera={{ position: [0, 0, 18], fov: 38 }}
         onCreated={(state) => { state.gl.toneMappingExposure = 1.5; }}
         className="tech-canvas"
+        frameloop={isActive ? "always" : "never"}
       >
         <ambientLight intensity={0.6} />
         <directionalLight position={[5, 5, 5]} intensity={1.2} />

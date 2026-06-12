@@ -411,3 +411,13 @@
     font-size: 18px;
   }
 }
+
+/* Percent counter must not change the button's layout while counting */
+.loading-content-in {
+  font-variant-numeric: tabular-nums;
+}
+.loading-content-in span {
+  display: inline-block;
+  width: 4.2ch;
+  text-align: left;
+}
